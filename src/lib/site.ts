@@ -1,0 +1,121 @@
+/**
+ * Single source of truth for company facts.
+ * Everything here comes from svlf.in or the SVL Finance intake PDF.
+ */
+export const site = {
+  name: "SVL Finance",
+  legalName: "Shri Vaibhav Laxmi Corporation Pvt. Ltd.",
+  tagline: "Your Trusted Companion",
+  url: "https://svlf.in",
+  description:
+    "SVL Finance connects individuals, farmers and small businesses in Rajasthan with banks and NBFCs, with expert guidance and doorstep service.",
+  phone: "+91 97720 85237",
+  phoneHref: "tel:+919772085237",
+  whatsapp: "919772085237",
+  email: "info@svlf.in",
+  hours: "Monday to Saturday, 9:00 AM – 6:30 PM",
+  address: [
+    "3rd Floor, near Canara Bank",
+    "Above Ridhi Sidhi EV Showroom",
+    "Nohar, Hanumangarh, Rajasthan 335523",
+  ],
+  social: [
+    { label: "LinkedIn", href: "https://www.linkedin.com/company/svl-financee/" },
+    { label: "Instagram", href: "https://www.instagram.com/svl_finance/" },
+    { label: "Facebook", href: "https://www.facebook.com/svlfinancee/" },
+    { label: "X", href: "https://x.com/svl_finance" },
+  ],
+} as const;
+
+export const navLinks = [
+  { label: "Home", href: "/", section: "home" },
+  { label: "About Us", href: "/#about", section: "about" },
+  { label: "Our Expertise", href: "/#expertise", section: "expertise" },
+  { label: "Our Approach", href: "/#approach", section: "approach" },
+  { label: "Insights", href: "/#insights", section: "insights" },
+] as const;
+
+/** Branch locations as listed on svlf.in/branches */
+export const branches = [
+  { district: "Hanumangarh", places: ["Nohar", "Rawatsar", "Pallu", "Bhadra", "Hanumangarh"] },
+  {
+    district: "Alwar",
+    places: [
+      "Alwar", "Thanagazi", "Pratapgarh", "Rajgarh", "Tahla", "Govindgarh", "Laxmangarh",
+      "Nogav", "Reni", "Ramgarh", "Kadhumar", "Malakhera", "Kherli", "Bahror", "Bansur",
+      "Nimrana", "Khairthal", "Tatarpur", "Tijara", "Bhiwadi",
+    ],
+  },
+];
+export const branchCount = branches.reduce((n, b) => n + b.places.length, 0);
+
+export const leadership = [
+  {
+    name: "Sanjay Singh",
+    role: "Managing Director & CEO",
+    bio: "Brings 11 years of experience across banking and NBFCs to the company.",
+    photo: "/team/sanjay-singh.jpg",
+  },
+  {
+    name: "Satywan",
+    role: "Founder & Director",
+    bio: "Brings five years of experience in the financial services industry.",
+    photo: "/team/satywan.jpg",
+  },
+  {
+    name: "Rupendra Singh",
+    role: "Chief Technical Officer",
+    bio: "Runs technical operations and keeps the company's digital processes moving smoothly.",
+    photo: "/team/rupendra-singh.jpg",
+  },
+  {
+    name: "Paras Jain",
+    role: "Chief Financial Officer",
+    bio: "Manages financial operations and planning, supporting stability and long-term growth.",
+    photo: null,
+  },
+];
+
+export const coreTeam = [
+  { name: "Daya Ram Gurjar", role: "State Business Head, Rajasthan" },
+  { name: "Rambabu Kumar", role: "State Business Head" },
+  { name: "Anil Kumar", role: "ASM, Hanumangarh" },
+  { name: "Tahir Khan", role: "ASM, Alwar" },
+  { name: "Balram", role: "ASM, Bharatpur" },
+  { name: "Rohitash Gurjar", role: "ASM, Dausa" },
+];
+
+/**
+ * PLACEHOLDERS. svlf.in has no published articles yet.
+ * Replace with CMS entries; set `href` and drop `placeholder` once live.
+ */
+export const insights = [
+  {
+    title: "Questions to ask before any financial commitment",
+    summary: "A short checklist for comparing options with a clear head.",
+    topic: "Guidance",
+    image: "/images/angular.jpg",
+    alt: "Angular white building with a glass roofline",
+  },
+  {
+    title: "How banks and NBFCs differ, and why it matters",
+    summary: "What each type of institution does, in everyday language.",
+    topic: "Explainer",
+    image: "/images/corner.jpg",
+    alt: "Corner of a modern brick building against a deep blue sky",
+  },
+  {
+    title: "Getting your documents ready the first time",
+    summary: "How good preparation keeps a request moving.",
+    topic: "Preparation",
+    image: "/images/lounge.jpg",
+    alt: "Bright office lounge with white chairs and a reading lamp",
+  },
+  {
+    title: "Keeping your financial information safe",
+    summary: "Simple habits for sharing personal details with care.",
+    topic: "Security",
+    image: "/images/boardroom.jpg",
+    alt: "Empty boardroom with a long table and tall windows",
+  },
+];

@@ -1,0 +1,166 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+    --font-heading: var(--font-manrope);
+
+  /* Sampled from the SVL logo */
+  --color-navy: #143055;
+  --color-navy-deep: #0c2140;
+  --color-gold: #f0ae19;
+  --color-gold-light: #fbd739;
+  --color-gold-deep: #8f5600;
+  --color-mist: #f2f5f9;
+  --color-line: #d9e1eb;
+  --color-slate-ink: #4b5d76;
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+:root {
+  --background: #ffffff;
+  --foreground: #143055;
+  --card: #ffffff;
+  --card-foreground: #143055;
+  --popover: #ffffff;
+  --popover-foreground: #143055;
+  --primary: #143055;
+  --primary-foreground: #ffffff;
+  --secondary: #f2f5f9;
+  --secondary-foreground: #143055;
+  --muted: #f2f5f9;
+  --muted-foreground: #4b5d76;
+  --accent: #f0ae19;
+  --accent-foreground: #0c2140;
+  --destructive: #a8321a;
+  --border: #d9e1eb;
+  --input: #8c9bb0;
+  --ring: #b97506;
+  --radius: 0.625rem;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    @apply font-sans;
+    scroll-padding-top: 4.5rem;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-heading text-balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  a:focus-visible,
+  button:focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 3px;
+  }
+  ::selection {
+    background: var(--color-gold);
+    color: var(--color-navy-deep);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+}
+
+@utility shell {
+  width: 100%;
+  max-width: 84rem;
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 4vw, 3.5rem);
+}
+
+@utility display-lg {
+  font-size: clamp(2.125rem, 4.4vw, 3.75rem);
+  line-height: 1.06;
+  letter-spacing: -0.035em;
+  font-weight: 600;
+}
+
+/* Hero lotus: petals open outwards from the base of the flower. */
+@keyframes petal-bloom {
+  from {
+    opacity: 0;
+    transform: rotate(var(--fold)) scale(0.72);
+  }
+}
+.petal {
+  transform-box: view-box;
+  transform-origin: 320px 590px;
+  animation: petal-bloom 1.5s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+  animation-delay: var(--delay, 0s);
+}
+
+@keyframes orbit {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.orbit {
+  transform-box: view-box;
+  animation: orbit var(--orbit, 60s) linear infinite;
+}
+
+/* Flow diagram: light travelling along each connection. */
+@keyframes flow {
+  from {
+    stroke-dashoffset: 100;
+  }
+  to {
+    stroke-dashoffset: -14;
+  }
+}
+.flow-pulse {
+  stroke-dasharray: 14 100;
+  animation: flow 3.6s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .petal,
+  .orbit,
+  .flow-pulse {
+    animation: none;
+  }
+  .flow-pulse {
+    stroke-dasharray: none;
+    opacity: 0.35;
+  }
+}
