@@ -1,8 +1,9 @@
 "use client";
 
-import { DoorOpen, FileCheck2, Landmark, MapPin, MessagesSquare } from "lucide-react";
+import { ArrowRight, DoorOpen, FileCheck2, Landmark, MapPin, MessagesSquare } from "lucide-react";
 import { motion } from "motion/react";
 import Image from "next/image";
+import Link from "next/link";
 import { useState } from "react";
 import { cn } from "cn";
 import { Reveal } from "@/components/motion/reveal";
@@ -26,6 +27,13 @@ export function ExpertiseSection() {
           <div className="lg:sticky lg:top-28">
             <Reveal>
               <h2 className="display-lg">What we bring to every customer</h2>
+              <Link
+                href="/services"
+                className="group mt-6 inline-flex items-center gap-2 text-lg font-semibold text-navy underline-offset-4 hover:underline"
+              >
+                Explore our loan and insurance services
+                <ArrowRight className="size-5 text-[#b97506] transition-transform duration-300 group-hover:translate-x-1" aria-hidden />
+              </Link>
             </Reveal>
             <Reveal variant="mask" className="mt-10">
               <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-line lg:aspect-auto lg:h-[min(34rem,54svh)]">

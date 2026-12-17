@@ -9,9 +9,11 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { contactSchema, type ContactValues } from "@/lib/contact-schema";
+import { insuranceServices, loanProducts } from "@/lib/content";
 import { site } from "@/lib/site";
 
 const fieldClass = "h-13 rounded-xl bg-white px-4 text-base md:text-base";
+const serviceNames = new Set<string>([...loanProducts, ...insuranceServices].map((s) => s.title));
 
 function fallbackLinks(v: ContactValues) {
   const text = `Name: ${v.name}\nPhone: ${v.phone}\nEmail: ${v.email}\n\n${v.message}`;
@@ -29,11 +31,21 @@ export function ContactForm() {
     register,
     handleSubmit,
     reset,
+    setValue,
+    getValues,
     formState: { errors, isSubmitting },
   } = useForm<ContactValues>({
     resolver: zodResolver(contactSchema),
     defaultValues: { name: "", phone: "", email: "", message: "", website: "" },
   });
+
+  // "Enquire now" on the Services page links here with ?service=<name>.
+  useEffect(() => {
+    const service = new URLSearchParams(window.location.search).get("service");
+    if (service && serviceNames.has(service) && !getValues("message")) {
+      setValue("message", `I would like to know more about ${service}.`);
+    }
+  }, [getValues, setValue]);
 
   useEffect(() => {
     if (status !== "idle") statusRef.current?.focus();

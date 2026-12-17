@@ -37,6 +37,68 @@ export const expertise = [
   },
 ] as const;
 
+/** Services page. SVL Finance arranges these through partner banks, NBFCs and insurers. */
+export const loanProducts = [
+  {
+    icon: "home",
+    title: "Home Loan",
+    body: "Finance to buy, build or renovate a home, with help comparing offers from partner lenders.",
+  },
+  {
+    icon: "personal",
+    title: "Personal Loan",
+    body: "Funds for planned or unexpected expenses, from family occasions to medical bills.",
+  },
+  {
+    icon: "business",
+    title: "Business Loan",
+    body: "Working capital or funds to grow a small business, shop or enterprise.",
+  },
+  {
+    icon: "vehicle",
+    title: "Vehicle Loan",
+    body: "Finance for a new or used car or commercial vehicle, for personal or business use.",
+  },
+  {
+    icon: "twoWheeler",
+    title: "Two-Wheeler Refinance",
+    body: "Raise funds against a two-wheeler you already own, with simple paperwork.",
+  },
+  {
+    icon: "threeWheeler",
+    title: "Three-Wheeler Refinance",
+    body: "Raise funds against an auto-rickshaw or other three-wheeler you already own.",
+  },
+  {
+    icon: "education",
+    title: "Education Loan",
+    body: "Support for tuition and study costs in India or abroad.",
+  },
+] as const;
+
+export const insuranceServices = [
+  {
+    icon: "health",
+    title: "Health Insurance",
+    body: "Cover for hospital and medical expenses for you and your family.",
+  },
+  {
+    icon: "vehicleCover",
+    title: "Vehicle Insurance",
+    body: "Protection for cars, two-wheelers and commercial vehicles against damage and liability.",
+  },
+  {
+    icon: "cattle",
+    title: "Cattle Insurance",
+    body: "Cover for livestock, protecting farmers against the loss of their animals.",
+  },
+  {
+    icon: "life",
+    title: "Life Insurance",
+    body: "Financial security for your family's future if the unexpected happens.",
+  },
+] as const;
+
 export const approach = [
   { title: "Listen", body: "We start with the customer: what they need, and what they want to achieve." },
   { title: "Match", body: "We look across multiple banks and NBFCs for the most suitable option." },

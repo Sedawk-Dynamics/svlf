@@ -28,8 +28,9 @@ function useActiveSection(pathname: string) {
     return () => observer.disconnect();
   }, [pathname]);
 
+  if (pathname === "/") return active;
   if (pathname === "/about") return "about";
-  return pathname === "/" ? active : "";
+  return navLinks.find((link) => link.href === pathname)?.section ?? "";
 }
 
 export function Navbar() {
@@ -57,14 +58,14 @@ export function Navbar() {
         />
 
         <nav aria-label="Main" className="hidden lg:block">
-          <ul className="flex items-center gap-1">
+          <ul className="flex items-center xl:gap-1">
             {navLinks.map((link) => (
               <li key={link.href}>
                 <Link
                   href={link.href}
                   aria-current={active === link.section ? "true" : undefined}
                   className={cn(
-                    "relative block rounded-full px-4 py-2.5 text-[0.9375rem] font-medium transition-colors",
+                    "relative block rounded-full px-3 py-2.5 text-[0.9375rem] font-medium whitespace-nowrap transition-colors xl:px-4",
                     active === link.section ? "text-navy" : "text-slate-ink hover:text-navy",
                   )}
                 >
@@ -72,7 +73,7 @@ export function Navbar() {
                   {active === link.section && (
                     <motion.span
                       layoutId="nav-active"
-                      className="absolute inset-x-4 bottom-1 h-0.5 rounded-full bg-gold"
+                      className="absolute inset-x-3 bottom-1 h-0.5 rounded-full bg-gold xl:inset-x-4"
                       transition={{ type: "spring", stiffness: 380, damping: 34 }}
                     />
                   )}

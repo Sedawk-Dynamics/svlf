@@ -47,27 +47,27 @@ function Node({ x, y, w, label }: { x: number; y: number; w: number; label: stri
 }
 
 const description =
-  "Diagram: individuals, farmers and small businesses connect through SVL Finance to banks and NBFCs";
+  "Diagram: banks and NBFCs connect through SVL Finance to individuals, farmers and small businesses";
 
 /** Shows how the company works. It is a concept, not live data. */
 export function ConnectionDiagram() {
   return (
     <figure>
       <svg viewBox="-2 0 1204 400" className="hidden h-auto w-full md:block" role="img" aria-label={description}>
-        {people.map((p, i) => {
-          const y = 60 + i * 140;
-          return (
-            <g key={p}>
-              <Connection d={`M220 ${y} C380 ${y} 400 200 520 200`} delay={-i * 1.1} />
-              <Node x={0} y={y} w={220} label={p} />
-            </g>
-          );
-        })}
         {institutions.map((p, i) => {
           const y = 120 + i * 160;
           return (
             <g key={p}>
-              <Connection d={`M680 200 C800 200 840 ${y} 980 ${y}`} delay={-0.6 - i * 1.4} gold />
+              <Connection d={`M220 ${y} C360 ${y} 400 200 520 200`} delay={-0.6 - i * 1.4} gold />
+              <Node x={0} y={y} w={220} label={p} />
+            </g>
+          );
+        })}
+        {people.map((p, i) => {
+          const y = 60 + i * 140;
+          return (
+            <g key={p}>
+              <Connection d={`M680 200 C800 200 820 ${y} 980 ${y}`} delay={-i * 1.1} />
               <Node x={980} y={y} w={220} label={p} />
             </g>
           );
@@ -81,30 +81,31 @@ export function ConnectionDiagram() {
       </svg>
 
       <svg viewBox="-2 0 364 620" className="mx-auto h-auto w-full max-w-sm md:hidden" role="img" aria-label={description}>
-        {people.map((p, i) => {
-          const y = 34 + i * 76;
-          const x = [0, 190, 85][i];
-          const w = [160, 170, 190][i];
-          const cx = x + w / 2;
-          return (
-            <g key={p}>
-              <Connection d={`M${cx} ${y + 30} C${cx} ${y + 130} 180 ${y + 80} 180 296`} delay={-i * 1.1} />
-              <Node x={x} y={y} w={w} label={p} />
-            </g>
-          );
-        })}
         {institutions.map((p, i) => {
           const cx = 80 + i * 200;
           return (
             <g key={p}>
-              <Connection d={`M180 464 C180 520 ${cx} 490 ${cx} 550`} delay={-0.6 - i * 1.4} gold />
-              <Node x={cx - 80} y={580} w={160} label={p} />
+              <Connection d={`M${cx} 70 C${cx} 130 180 100 180 156`} delay={-0.6 - i * 1.4} gold />
+              <Node x={cx - 80} y={40} w={160} label={p} />
             </g>
           );
         })}
-        <circle cx="180" cy="380" r="84" fill="#0c2140" stroke="#f0ae19" strokeWidth="1.5" />
-        <Lotus x={180} y={394} scale={0.8} />
-        <text x="180" y="426" textAnchor="middle" fill="#fff" fontSize="19" fontWeight="600">
+        {people.map((p, i) => {
+          // Two across, then the longest label centred beneath, its line running between them.
+          const y = [430, 430, 560][i];
+          const x = [0, 186, 85][i];
+          const w = [166, 174, 190][i];
+          const cx = x + w / 2;
+          return (
+            <g key={p}>
+              <Connection d={`M180 324 C180 ${y - 80} ${cx} ${y - 80} ${cx} ${y - 30}`} delay={-i * 1.1} />
+              <Node x={x} y={y} w={w} label={p} />
+            </g>
+          );
+        })}
+        <circle cx="180" cy="240" r="84" fill="#0c2140" stroke="#f0ae19" strokeWidth="1.5" />
+        <Lotus x={180} y={254} scale={0.8} />
+        <text x="180" y="286" textAnchor="middle" fill="#fff" fontSize="19" fontWeight="600">
           SVL Finance
         </text>
       </svg>

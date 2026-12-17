@@ -15,9 +15,10 @@ export const site = {
   email: "info@svlf.in",
   hours: "Monday to Saturday, 9:00 AM – 6:30 PM",
   address: [
-    "3rd Floor, near Canara Bank",
-    "Above Ridhi Sidhi EV Showroom",
-    "Nohar, Hanumangarh, Rajasthan 335523",
+    "1st Floor, Near Canara Bank,",
+    "In Front of School No. 2,",
+    "Nohar, Hanumangarh,",
+    "Rajasthan – 335523, India.",
   ],
   social: [
     { label: "LinkedIn", href: "https://www.linkedin.com/company/svl-financee/" },
@@ -30,9 +31,11 @@ export const site = {
 export const navLinks = [
   { label: "Home", href: "/", section: "home" },
   { label: "About Us", href: "/#about", section: "about" },
+  { label: "Services", href: "/services", section: "services" },
   { label: "Our Expertise", href: "/#expertise", section: "expertise" },
   { label: "Our Approach", href: "/#approach", section: "approach" },
   { label: "Insights", href: "/#insights", section: "insights" },
+  { label: "Careers", href: "/careers", section: "careers" },
 ] as const;
 
 /** Branch locations as listed on svlf.in/branches */

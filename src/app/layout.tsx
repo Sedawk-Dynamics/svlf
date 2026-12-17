@@ -38,7 +38,7 @@ const organization = {
   telephone: site.phone,
   address: {
     "@type": "PostalAddress",
-    streetAddress: `${site.address[0]}, ${site.address[1]}`,
+    streetAddress: "1st Floor, Near Canara Bank, In Front of School No. 2",
     addressLocality: "Nohar",
     addressRegion: "Rajasthan",
     postalCode: "335523",
