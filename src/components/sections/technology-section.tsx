@@ -1,4 +1,5 @@
 import { Reveal } from "@/components/motion/reveal";
+import { Eyebrow } from "@/components/ui/eyebrow";
 import { ConnectionDiagram } from "./connection-diagram";
 
 const points = [
@@ -22,7 +23,8 @@ export function TechnologySection() {
       <div className="shell">
         <div className="grid items-end gap-x-16 gap-y-6 lg:grid-cols-12">
           <Reveal className="lg:col-span-7">
-            <h2 id="technology-title" className="display-lg">
+            <Eyebrow tone="dark">How we work</Eyebrow>
+            <h2 id="technology-title" className="display-lg mt-3">
               Many institutions, reached through one connected platform
             </h2>
           </Reveal>

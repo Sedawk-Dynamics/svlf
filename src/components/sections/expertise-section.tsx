@@ -7,6 +7,8 @@ import Link from "next/link";
 import { useState } from "react";
 import { cn } from "cn";
 import { Reveal } from "@/components/motion/reveal";
+import { buttonVariants } from "@/components/ui/button";
+import { Eyebrow } from "@/components/ui/eyebrow";
 import { expertise } from "@/lib/content";
 
 const icons = {
@@ -26,13 +28,11 @@ export function ExpertiseSection() {
         <div className="lg:col-span-5">
           <div className="lg:sticky lg:top-28">
             <Reveal>
-              <h2 className="display-lg">What we bring to every customer</h2>
-              <Link
-                href="/services"
-                className="group mt-6 inline-flex items-center gap-2 text-lg font-semibold text-navy underline-offset-4 hover:underline"
-              >
-                Explore our loan and insurance services
-                <ArrowRight className="size-5 text-[#b97506] transition-transform duration-300 group-hover:translate-x-1" aria-hidden />
+              <Eyebrow>Our expertise</Eyebrow>
+              <h2 className="display-lg mt-3">What we bring to every customer</h2>
+              <Link href="/services" className={cn(buttonVariants({ size: "xl", variant: "gold" }), "group mt-7")}>
+                Explore our services
+                <ArrowRight className="transition-transform duration-300 group-hover:translate-x-1" aria-hidden />
               </Link>
             </Reveal>
             <Reveal variant="mask" className="mt-10">

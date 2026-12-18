@@ -1,9 +1,15 @@
 "use client";
 
+import { ArrowRight, Phone } from "lucide-react";
 import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
+import Link from "next/link";
 import { useRef } from "react";
+import { cn } from "cn";
 import { Reveal } from "@/components/motion/reveal";
+import { buttonVariants } from "@/components/ui/button";
+import { Eyebrow } from "@/components/ui/eyebrow";
 import { approach } from "@/lib/content";
+import { site } from "@/lib/site";
 
 /** Each step starts 80px higher than the last, so the path climbs like the arrow in the logo. */
 const offsets = ["lg:pt-[240px]", "lg:pt-[160px]", "lg:pt-[80px]", "lg:pt-0"];
@@ -19,7 +25,8 @@ export function ApproachSection() {
     <section id="approach" className="overflow-hidden py-24 lg:py-36">
       <div className="shell">
         <Reveal className="relative z-10 max-w-xl lg:max-w-[46%]">
-          <h2 className="display-lg">A clear path, with someone beside you</h2>
+          <Eyebrow>Our approach</Eyebrow>
+          <h2 className="display-lg mt-3">A clear path, with someone beside you</h2>
           <p className="mt-6 text-lg leading-relaxed text-slate-ink">
             We stand between customers and financial institutions, and make the distance between them
             shorter.
@@ -59,7 +66,7 @@ export function ApproachSection() {
                 <Reveal delay={i * 0.1} className="grid grid-cols-[1rem_1fr] gap-x-6 lg:block lg:pr-10">
                   <span
                     aria-hidden
-                    className="mt-2 block size-4 rounded-full border-[3px] border-white bg-navy ring-2 ring-navy lg:mt-0"
+                    className="mt-2 block size-4 rounded-full border-[3px] border-white bg-gold ring-2 ring-gold lg:mt-0"
                   />
                   <div className="lg:mt-8">
                     <h3 className="text-2xl font-semibold tracking-tight lg:text-[2rem]">
@@ -73,6 +80,19 @@ export function ApproachSection() {
             ))}
           </ol>
         </div>
+
+        <Reveal className="mt-16 flex flex-wrap items-center gap-x-6 gap-y-4 border-t border-line pt-10 lg:mt-20">
+          <p className="font-heading text-xl font-semibold tracking-tight">Ready for step one?</p>
+          <div className="flex flex-wrap gap-3">
+            <Link href="/contact" className={cn(buttonVariants({ size: "xl", variant: "gold" }), "group")}>
+              Tell us what you need
+              <ArrowRight className="transition-transform duration-300 group-hover:translate-x-1" aria-hidden />
+            </Link>
+            <a href={site.phoneHref} className={cn(buttonVariants({ size: "xl", variant: "outline" }), "border-navy/25")}>
+              <Phone aria-hidden /> {site.phone}
+            </a>
+          </div>
+        </Reveal>
       </div>
     </section>
   );

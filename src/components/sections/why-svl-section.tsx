@@ -1,5 +1,9 @@
-import { BadgeCheck, Handshake, Scale, Timer, UserRoundCheck } from "lucide-react";
+import { ArrowRight, BadgeCheck, Handshake, MapPin, Scale, Timer, UserRoundCheck } from "lucide-react";
+import Link from "next/link";
+import { cn } from "cn";
 import { CountUp } from "@/components/motion/count-up";
+import { buttonVariants } from "@/components/ui/button";
+import { Eyebrow } from "@/components/ui/eyebrow";
 import { ParallaxImage } from "@/components/motion/parallax-image";
 import { Reveal } from "@/components/motion/reveal";
 import { values } from "@/lib/content";
@@ -20,7 +24,7 @@ export function WhySVLSection() {
               src="/images/fort.jpg"
               alt="Amber Fort, Rajasthan, above golden water"
               sizes="(min-width: 1024px) 38vw, 92vw"
-              className="aspect-[4/5] h-full w-full lg:aspect-auto lg:min-h-[44rem]"
+              className="aspect-[4/5] h-full w-full sm:aspect-[16/11] lg:aspect-auto lg:min-h-[44rem]"
             />
             <div
               aria-hidden
@@ -39,7 +43,8 @@ export function WhySVLSection() {
 
         <div className="lg:col-span-7">
           <Reveal>
-            <h2 id="why-title" className="display-lg">
+            <Eyebrow>Why SVL</Eyebrow>
+            <h2 id="why-title" className="display-lg mt-3">
               Why choose SVL
             </h2>
           </Reveal>
@@ -62,6 +67,18 @@ export function WhySVLSection() {
               );
             })}
           </div>
+          <Reveal className="mt-12 flex flex-wrap gap-3">
+            <Link href="/contact" className={cn(buttonVariants({ size: "xl", variant: "gold" }), "group")}>
+              Talk to our team
+              <ArrowRight className="transition-transform duration-300 group-hover:translate-x-1" aria-hidden />
+            </Link>
+            <Link
+              href="/about#branches"
+              className={cn(buttonVariants({ size: "xl", variant: "outline" }), "border-navy/25")}
+            >
+              <MapPin aria-hidden /> Find a branch
+            </Link>
+          </Reveal>
         </div>
       </div>
     </section>

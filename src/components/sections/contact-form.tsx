@@ -10,6 +10,7 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { contactSchema, type ContactValues } from "@/lib/contact-schema";
 import { insuranceServices, loanProducts } from "@/lib/content";
+import { partners } from "@/lib/partners";
 import { site } from "@/lib/site";
 
 const fieldClass = "h-13 rounded-xl bg-white px-4 text-base md:text-base";
@@ -39,11 +40,17 @@ export function ContactForm() {
     defaultValues: { name: "", phone: "", email: "", message: "", website: "" },
   });
 
-  // "Enquire now" on the Services page links here with ?service=<name>.
+  // "Enquire now" links here with ?service=<service name> (services) or ?partner=<slug> (partners page).
   useEffect(() => {
-    const service = new URLSearchParams(window.location.search).get("service");
-    if (service && serviceNames.has(service) && !getValues("message")) {
+    if (getValues("message")) return;
+    const params = new URLSearchParams(window.location.search);
+    const service = params.get("service");
+    const partner = partners.find((p) => p.slug === params.get("partner"));
+    if (service && serviceNames.has(service)) {
       setValue("message", `I would like to know more about ${service}.`);
+    } else if (partner) {
+      const options = partner.kind === "lending" ? "loan" : "insurance";
+      setValue("message", `I would like to know about ${options} options with ${partner.name}.`);
     }
   }, [getValues, setValue]);
 

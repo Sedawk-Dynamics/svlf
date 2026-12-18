@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Geist, Manrope } from "next/font/google";
 import { Footer } from "@/components/layout/footer";
 import { Navbar } from "@/components/layout/navbar";
+import { QuickContact } from "@/components/layout/quick-contact";
 import { MotionProvider } from "@/components/motion/motion-provider";
 import { site } from "@/lib/site";
 import "./globals.css";
@@ -75,6 +76,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             {children}
           </main>
           <Footer />
+          <QuickContact />
         </MotionProvider>
       </body>
     </html>

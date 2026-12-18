@@ -30,11 +30,11 @@ export const site = {
 
 export const navLinks = [
   { label: "Home", href: "/", section: "home" },
-  { label: "About Us", href: "/#about", section: "about" },
+  { label: "About Us", href: "/about", section: "about" },
   { label: "Services", href: "/services", section: "services" },
   { label: "Our Expertise", href: "/#expertise", section: "expertise" },
   { label: "Our Approach", href: "/#approach", section: "approach" },
-  { label: "Insights", href: "/#insights", section: "insights" },
+  { label: "Partners", href: "/partners", section: "partners" },
   { label: "Careers", href: "/careers", section: "careers" },
 ] as const;
 
@@ -53,6 +53,12 @@ export const branches = [
 export const branchCount = branches.reduce((n, b) => n + b.places.length, 0);
 
 export const leadership = [
+  {
+    name: "Sanjay Singh",
+    role: "MD & CEO",
+    bio: "The founder of the company, Sanjay brings 11 years of experience in banking and NBFCs, and the company draws fully on that experience.",
+    photo: null,
+  },
   {
     name: "Satywan",
     role: "Founder & Director",
@@ -73,29 +79,40 @@ export const leadership = [
   },
 ];
 
-type Member = { name: string; role: string; location?: string; photo?: string | null };
+export type Member = {
+  name: string;
+  role: string;
+  location?: string;
+  photo?: string | null;
+  bio?: string;
+};
 
 /** Leadership hierarchy shown on /about/leadership, top tier first. */
 export const hierarchy: {
   title: string;
+  /** Label for the level pills and pyramid. */
+  short: string;
   roles: string[];
   icon: "crown" | "briefcase" | "network" | "users";
   members: Member[];
 }[] = [
   {
     title: "Board & Executive Leadership",
+    short: "Board & Executive",
     roles: ["Directors", "MD", "CEO"],
     icon: "crown",
-    members: leadership.map(({ name, role, photo }) => ({ name, role, photo })),
+    members: leadership,
   },
   {
     title: "Senior Management",
+    short: "Senior Management",
     roles: ["National", "State", "Regional Heads"],
     icon: "briefcase",
     members: [],
   },
   {
     title: "Branch Leadership",
+    short: "Branch Leadership",
     roles: ["Area Managers", "Branch Managers"],
     icon: "network",
     members: [
@@ -104,46 +121,12 @@ export const hierarchy: {
   },
   {
     title: "Our People, Our Strength",
+    short: "Our People",
     roles: ["Sales", "Operations", "Customer Support", "Field Team"],
     icon: "users",
     members: [
       { name: "Romika Chouhan", role: "CSM", location: "Nohar" },
       { name: "Shyam Sunder", role: "Product Head (DSA Vertical)", location: "Nohar" },
     ],
-  },
-];
-
-/**
- * PLACEHOLDERS. svlf.in has no published articles yet.
- * Replace with CMS entries; set `href` and drop `placeholder` once live.
- */
-export const insights = [
-  {
-    title: "Questions to ask before any financial commitment",
-    summary: "A short checklist for comparing options with a clear head.",
-    topic: "Guidance",
-    image: "/images/angular.jpg",
-    alt: "Angular white building with a glass roofline",
-  },
-  {
-    title: "How banks and NBFCs differ, and why it matters",
-    summary: "What each type of institution does, in everyday language.",
-    topic: "Explainer",
-    image: "/images/corner.jpg",
-    alt: "Corner of a modern brick building against a deep blue sky",
-  },
-  {
-    title: "Getting your documents ready the first time",
-    summary: "How good preparation keeps a request moving.",
-    topic: "Preparation",
-    image: "/images/lounge.jpg",
-    alt: "Bright office lounge with white chairs and a reading lamp",
-  },
-  {
-    title: "Keeping your financial information safe",
-    summary: "Simple habits for sharing personal details with care.",
-    topic: "Security",
-    image: "/images/boardroom.jpg",
-    alt: "Empty boardroom with a long table and tall windows",
   },
 ];
