@@ -22,22 +22,30 @@ export function AboutSection() {
         aria-hidden
         className="pointer-events-none absolute top-0 -left-40 size-[36rem] rounded-full bg-[radial-gradient(circle,rgb(251_215_57/0.22),transparent_65%)]"
       />
-      <div className="shell relative grid items-center gap-x-16 gap-y-14 lg:grid-cols-12">
+      {/* No items-center: on large screens the collage stretches to the height of the copy, so their
+          top and bottom edges line up. Everything in the collage stays inside its column. */}
+      <div className="shell relative grid gap-x-12 gap-y-14 lg:grid-cols-12 xl:gap-x-16">
         {/* Photo collage */}
-        <Reveal className="relative mx-auto w-full max-w-xl lg:col-span-6 lg:max-w-none">
+        <Reveal className="relative aspect-[4/4.3] w-full sm:aspect-[16/11] lg:col-span-6 lg:aspect-auto lg:h-full lg:min-h-[34rem]">
           <div
             aria-hidden
-            className="absolute -top-5 -left-5 h-40 w-40 bg-[radial-gradient(rgb(240_174_25/0.6)_1.4px,transparent_2px)] bg-[size:16px_16px]"
+            className="absolute bottom-0 left-0 h-12 w-[46%] bg-[radial-gradient(rgb(240_174_25/0.6)_1.4px,transparent_2px)] bg-[size:16px_16px] sm:h-16"
           />
-          <div className="relative mr-10 sm:mr-20">
+          <div className="absolute top-0 right-10 bottom-12 left-0 sm:right-16 sm:bottom-16">
             <ParallaxImage
               src="/images/office.jpg"
               alt="Glass-walled meeting rooms along a bright office corridor"
               sizes="(min-width: 1024px) 40vw, 80vw"
-              className="aspect-[4/4.4] rounded-[1.75rem]"
+              className="size-full rounded-[1.75rem]"
             />
+            <div className="absolute top-4 left-4 rounded-2xl bg-gold px-4 py-3 text-navy-deep shadow-[0_18px_40px_-18px_rgb(143_86_0/0.7)] sm:top-6 sm:left-6 sm:px-5 sm:py-4">
+              <p className="font-heading text-3xl leading-none font-bold sm:text-4xl">
+                <CountUp value={branchCount} />
+              </p>
+              <p className="mt-1 text-sm font-semibold">branches in Rajasthan</p>
+            </div>
           </div>
-          <div className="absolute right-0 -bottom-8 w-[46%] overflow-hidden rounded-2xl border-[6px] border-white shadow-[0_24px_50px_-24px_rgb(12_33_64/0.55)]">
+          <div className="absolute right-0 bottom-0 w-[48%] overflow-hidden rounded-2xl border-[6px] border-white shadow-[0_24px_50px_-24px_rgb(12_33_64/0.55)]">
             <div className="relative aspect-[4/3]">
               <Image
                 src="/images/discussion.jpg"
@@ -47,12 +55,6 @@ export function AboutSection() {
                 className="object-cover"
               />
             </div>
-          </div>
-          <div className="absolute top-8 -left-3 rounded-2xl bg-gold px-4 py-3 text-navy-deep shadow-[0_18px_40px_-18px_rgb(143_86_0/0.7)] sm:-left-6 sm:px-5 sm:py-4">
-            <p className="font-heading text-3xl leading-none font-bold sm:text-4xl">
-              <CountUp value={branchCount} />
-            </p>
-            <p className="mt-1 text-sm font-semibold">branches in Rajasthan</p>
           </div>
         </Reveal>
 
