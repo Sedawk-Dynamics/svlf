@@ -1,8 +1,12 @@
+import { ArrowRight } from "lucide-react";
 import type { Metadata } from "next";
 import Image from "next/image";
+import Link from "next/link";
+import { cn } from "cn";
 import { Reveal } from "@/components/motion/reveal";
 import { ContactCTA } from "@/components/sections/contact-cta";
-import { branches, coreTeam, leadership } from "@/lib/site";
+import { buttonVariants } from "@/components/ui/button";
+import { branches, leadership } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "About Us",
@@ -62,7 +66,7 @@ export default function AboutPage() {
               Leadership
             </h2>
           </Reveal>
-          <ul className="mt-14 grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
+          <ul className="mt-14 grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
             {leadership.map((p, i) => (
               <li key={p.name}>
                 <Reveal delay={i * 0.07}>
@@ -72,7 +76,7 @@ export default function AboutPage() {
                         src={p.photo}
                         alt={p.name}
                         fill
-                        sizes="(min-width: 1024px) 22vw, (min-width: 640px) 45vw, 92vw"
+                        sizes="(min-width: 1024px) 28vw, (min-width: 640px) 45vw, 92vw"
                         className="object-cover object-top"
                       />
                     ) : (
@@ -92,15 +96,13 @@ export default function AboutPage() {
             ))}
           </ul>
           <Reveal className="mt-20">
-            <h2 className="text-3xl font-semibold tracking-tight">Core team</h2>
-            <ul className="mt-8 grid gap-x-12 sm:grid-cols-2 lg:grid-cols-3">
-              {coreTeam.map((p) => (
-                <li key={p.name} className="border-t border-navy/15 py-5">
-                  <p className="text-lg font-semibold">{p.name}</p>
-                  <p className="text-slate-ink">{p.role}</p>
-                </li>
-              ))}
-            </ul>
+            <Link
+              href="/about/leadership"
+              className={cn(buttonVariants({ size: "xl", variant: "outline" }), "group border-navy/25")}
+            >
+              See our leadership hierarchy
+              <ArrowRight className="transition-transform duration-300 group-hover:translate-x-1" />
+            </Link>
           </Reveal>
         </div>
       </section>

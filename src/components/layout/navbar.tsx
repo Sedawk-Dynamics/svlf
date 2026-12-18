@@ -29,7 +29,7 @@ function useActiveSection(pathname: string) {
   }, [pathname]);
 
   if (pathname === "/") return active;
-  if (pathname === "/about") return "about";
+  if (pathname.startsWith("/about")) return "about";
   return navLinks.find((link) => link.href === pathname)?.section ?? "";
 }
 

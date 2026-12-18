@@ -54,12 +54,6 @@ export const branchCount = branches.reduce((n, b) => n + b.places.length, 0);
 
 export const leadership = [
   {
-    name: "Sanjay Singh",
-    role: "Managing Director & CEO",
-    bio: "Brings 11 years of experience across banking and NBFCs to the company.",
-    photo: "/team/sanjay-singh.jpg",
-  },
-  {
     name: "Satywan",
     role: "Founder & Director",
     bio: "Brings five years of experience in the financial services industry.",
@@ -79,13 +73,44 @@ export const leadership = [
   },
 ];
 
-export const coreTeam = [
-  { name: "Daya Ram Gurjar", role: "State Business Head, Rajasthan" },
-  { name: "Rambabu Kumar", role: "State Business Head" },
-  { name: "Anil Kumar", role: "ASM, Hanumangarh" },
-  { name: "Tahir Khan", role: "ASM, Alwar" },
-  { name: "Balram", role: "ASM, Bharatpur" },
-  { name: "Rohitash Gurjar", role: "ASM, Dausa" },
+type Member = { name: string; role: string; location?: string; photo?: string | null };
+
+/** Leadership hierarchy shown on /about/leadership, top tier first. */
+export const hierarchy: {
+  title: string;
+  roles: string[];
+  icon: "crown" | "briefcase" | "network" | "users";
+  members: Member[];
+}[] = [
+  {
+    title: "Board & Executive Leadership",
+    roles: ["Directors", "MD", "CEO"],
+    icon: "crown",
+    members: leadership.map(({ name, role, photo }) => ({ name, role, photo })),
+  },
+  {
+    title: "Senior Management",
+    roles: ["National", "State", "Regional Heads"],
+    icon: "briefcase",
+    members: [],
+  },
+  {
+    title: "Branch Leadership",
+    roles: ["Area Managers", "Branch Managers"],
+    icon: "network",
+    members: [
+      { name: "Sanjay Datt Singh", role: "ASM", location: "Nohar", photo: "/team/sanjay-singh.jpg" },
+    ],
+  },
+  {
+    title: "Our People, Our Strength",
+    roles: ["Sales", "Operations", "Customer Support", "Field Team"],
+    icon: "users",
+    members: [
+      { name: "Romika Chouhan", role: "CSM", location: "Nohar" },
+      { name: "Shyam Sunder", role: "Product Head (DSA Vertical)", location: "Nohar" },
+    ],
+  },
 ];
 
 /**
