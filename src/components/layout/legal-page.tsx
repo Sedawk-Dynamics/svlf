@@ -1,13 +1,15 @@
+import { breadcrumbSchema, JsonLd } from "@/lib/seo";
 import { site } from "@/lib/site";
 
 export type LegalSection = { title: string; intro?: string; items?: string[] };
 
-type Props = { title: string; intro: string; sections: LegalSection[] };
+type Props = { title: string; intro: string; sections: LegalSection[]; path: string };
 
-export function LegalPage({ title, intro, sections }: Props) {
+export function LegalPage({ title, intro, sections, path }: Props) {
   const link = "font-medium text-navy underline underline-offset-4";
   return (
     <article className="shell pt-40 pb-24 lg:pt-48 lg:pb-32">
+      <JsonLd data={breadcrumbSchema([[title, path]])} />
       <div className="mx-auto max-w-3xl">
         <h1 className="text-[clamp(2.5rem,5vw,4rem)] leading-[1.04] font-bold tracking-[-0.04em]">{title}</h1>
         <p className="mt-6 text-xl leading-relaxed text-slate-ink">{intro}</p>

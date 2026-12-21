@@ -15,7 +15,7 @@ function Tile({ partner, hidden }: { partner: Partner; hidden: boolean }) {
           <div className="relative h-9 w-full sm:h-11">
             <Image
               src={partner.logo}
-              alt={hidden ? "" : partner.name}
+              alt="" // The name is shown as text right below the logo.
               fill
               sizes="(min-width: 640px) 120px, 96px"
               unoptimized={partner.logo.endsWith(".svg")}

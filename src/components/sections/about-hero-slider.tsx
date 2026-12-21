@@ -115,7 +115,7 @@ export function AboutHeroSlider() {
                 src={slide.image}
                 alt={slide.alt}
                 fill
-                priority={index === 0}
+                preload={index === 0}
                 sizes="(min-width: 1024px) 30rem, 90vw"
                 className="object-cover"
               />

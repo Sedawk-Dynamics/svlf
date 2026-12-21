@@ -1,14 +1,18 @@
 import type { Metadata } from "next";
 import { LegalPage } from "@/components/layout/legal-page";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Privacy Policy",
-  description: "How SVL Finance collects, uses and protects personal information.",
-};
+  description:
+    "How SVL Finance collects, uses, shares and protects the personal information you give us when you use our website and our loan and insurance services.",
+  path: "/privacy-policy",
+});
 
 export default function PrivacyPolicyPage() {
   return (
     <LegalPage
+      path="/privacy-policy"
       title="Privacy Policy"
       intro="SVL Finance (Shri Vaibhav Laxmi Corporation Pvt. Ltd.) is committed to protecting your privacy and handling your personal information in a safe and responsible manner."
       sections={[

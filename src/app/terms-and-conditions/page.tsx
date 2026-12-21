@@ -1,14 +1,18 @@
 import type { Metadata } from "next";
 import { LegalPage } from "@/components/layout/legal-page";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Terms and Conditions",
-  description: "The terms that apply when you use the SVL Finance website and services.",
-};
+  description:
+    "The terms that apply when you use the SVL Finance website and our loan and insurance facilitation services, including eligibility and your responsibilities.",
+  path: "/terms-and-conditions",
+});
 
 export default function TermsPage() {
   return (
     <LegalPage
+      path="/terms-and-conditions"
       title="Terms and Conditions"
       intro="Welcome to SVL Finance. By accessing and using our website and services, you agree to the following terms and conditions."
       sections={[

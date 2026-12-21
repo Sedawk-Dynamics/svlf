@@ -1,6 +1,7 @@
 "use client";
 
 import { motion, useReducedMotion } from "motion/react";
+import { getImageProps } from "next/image";
 
 const PETAL = "M320 590 C206 500 188 330 320 112 C452 330 434 500 320 590Z";
 const VEINS = [-54, -36, -18, 0, 18, 36, 54];
@@ -23,7 +24,15 @@ const petals: Petal[] = [
   { angle: 0, scale: 1, delay: 0, fill: { image: "/images/tower.jpg", focus: "xMidYMid slice" } },
 ];
 
-const LINE = "M6 520 L132 428 L226 466 L372 300 L452 336 L604 148";
+/**
+ * SVG <image> can't use next/image, so take the URL the image optimizer would serve: resized for a
+ * petal on a 2x screen and sent as AVIF or WebP, instead of the full-size JPEG.
+ */
+function optimized(src: string) {
+  return getImageProps({ src, alt: "", width: 420, height: 420 }).props.src;
+}
+
+const LINE ="M6 520 L132 428 L226 466 L372 300 L452 336 L604 148";
 const nodes = [
   [132, 428],
   [226, 466],
@@ -47,7 +56,7 @@ function PetalShape({ petal, index }: { petal: Petal; index: number }) {
           <path d={PETAL} transform={place} />
         </clipPath>
         <image
-          href={fill.image}
+          href={optimized(fill.image)}
           x={cx - size / 2}
           y={cy - size / 2}
           width={size}

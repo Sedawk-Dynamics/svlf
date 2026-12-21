@@ -27,32 +27,31 @@ export function HeroSection() {
       <div className="shell grid items-center gap-x-8 gap-y-10 pt-32 pb-16 lg:min-h-svh lg:grid-cols-[1fr_1.02fr] lg:pt-28 lg:pb-14">
         <div>
           <h1 className="text-[clamp(2.75rem,min(6.1vw,11.5vh),5.5rem)] leading-[1.02] font-bold tracking-[-0.045em]">
-            <span className="sr-only">{lines.join(" ")}</span>
-            <span aria-hidden>
-              {lines.map((line, i) => (
-                <span key={line} className="-mb-[0.14em] block overflow-hidden pb-[0.14em]">
-                  <motion.span
-                    data-reveal
-                    className="block"
-                    initial={{ y: "110%" }}
-                    animate={{ y: 0 }}
-                    transition={{ duration: 1.1, delay: 0.1 + i * 0.09, ease }}
-                  >
-                    {line}
-                  </motion.span>
-                </span>
-              ))}
-            </span>
+            {/* One copy of the text, with spaces between lines, so search engines and screen readers read a clean heading. */}
+            {lines.map((line, i) => (
+              <span key={line} className="-mb-[0.14em] block overflow-hidden pb-[0.14em]">
+                <motion.span
+                  data-reveal
+                  className="block"
+                  initial={{ y: "110%" }}
+                  animate={{ y: 0 }}
+                  transition={{ duration: 1.1, delay: 0.1 + i * 0.09, ease }}
+                >
+                  {line}{" "}
+                </motion.span>
+              </span>
+            ))}
           </h1>
+          {/* Slides in but stays visible from the first paint: this paragraph is the page's
+              Largest Contentful Paint, which would otherwise wait for JavaScript. */}
           <motion.div
-            data-reveal
-            initial={{ opacity: 0, y: 24 }}
+            initial={{ y: 24 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.9, delay: 0.55, ease }}
           >
             <p className="mt-7 max-w-[34rem] text-lg leading-relaxed text-slate-ink lg:text-xl lg:leading-relaxed">
-              SVL Finance connects individuals, farmers and small businesses with banks and NBFCs, with
-              clear advice and steady support at every step.
+              SVL Finance connects individuals, farmers and small businesses in Hanumangarh, Rajasthan with
+              banks and NBFCs for loans and insurance, with clear advice and steady support at every step.
             </p>
             <div className="mt-9 flex flex-wrap gap-3">
               <Link href="/#about" className={cn(buttonVariants({ size: "xl" }), "group")}>

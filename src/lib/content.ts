@@ -1,3 +1,37 @@
+import { branchDistrict, branches, site } from "@/lib/site";
+
+export const homeTitle = "SVL Finance | Loans & Insurance in Nohar, Hanumangarh";
+export const homeDescription =
+  "SVL Finance helps families, farmers and businesses in Hanumangarh, Rajasthan get home, business, vehicle and personal loans and insurance, at their doorstep.";
+
+/** Questions answered on the home page, also published as FAQPage structured data. */
+export const faqs = [
+  {
+    q: "What does SVL Finance do?",
+    a: "SVL Finance connects individuals, farmers and small businesses with banks, NBFCs and insurers. We explain your options in plain language, help you choose and guide the paperwork from start to finish.",
+  },
+  {
+    q: "Does SVL Finance lend money itself?",
+    a: "No. SVL Finance is a facilitator. Eligibility, interest rates, premiums and approval are decided by the partner bank, NBFC or insurer.",
+  },
+  {
+    q: "Which loans and insurance can you help with?",
+    a: "Home, personal, business, vehicle and education loans, two- and three-wheeler refinance, and health, vehicle, cattle and life insurance.",
+  },
+  {
+    q: "Where are your branches?",
+    a: `We have ${branches.length} branches in ${branchDistrict} district, Rajasthan: ${branches.map((b) => b.name).join(", ")}. Our head office is at ${site.address.join(" ")}`,
+  },
+  {
+    q: "Can someone visit me at home or at my shop?",
+    a: "Yes. Doorstep service is at the heart of how we work. We bring our service to where customers live and work.",
+  },
+  {
+    q: "When are you open?",
+    a: `${site.hours}. You can call us on ${site.phone}, message us on WhatsApp or email ${site.email}.`,
+  },
+] as const;
+
 /** Homepage copy, adapted from svlf.in. No claims beyond what the source supports. */
 export const expertise = [
   {

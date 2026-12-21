@@ -11,12 +11,14 @@ import { buttonVariants } from "@/components/ui/button";
 import { Eyebrow } from "@/components/ui/eyebrow";
 import { approach } from "@/lib/content";
 import { insurancePartners, lendingPartners, partners } from "@/lib/partners";
+import { breadcrumbSchema, JsonLd, pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Our Partners",
+export const metadata: Metadata = pageMetadata({
+  title: "Partner Banks, NBFCs & Insurers",
   description:
-    "The banks, NBFCs and insurers SVL Finance works with, including HDFC Bank, ICICI Bank, Axis Bank, AU Small Finance Bank, ICICI Lombard and Tata AIG.",
-};
+    "SVL Finance works with banks, NBFCs and insurers including HDFC Bank, ICICI Bank, Axis Bank, AU Small Finance Bank and Tata AIG, backed by RMK Fincorp.",
+  path: "/partners",
+});
 
 const featured = [
   "hdfc-bank",
@@ -52,7 +54,7 @@ function LogoWall() {
                   src={p.logo!}
                   alt={p.name}
                   fill
-                  priority
+                  loading="eager"
                   sizes="(min-width: 640px) 150px, 90px"
                   unoptimized={p.logo!.endsWith(".svg")}
                   className="object-contain"
@@ -82,6 +84,7 @@ function LogoWall() {
 export default function PartnersPage() {
   return (
     <>
+      <JsonLd data={breadcrumbSchema([["Partners", "/partners"]])} />
       {/* Hero */}
       <section className="relative overflow-hidden pt-32 pb-16 lg:pt-40 lg:pb-24">
         <div

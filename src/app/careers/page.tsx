@@ -2,12 +2,14 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Reveal } from "@/components/motion/reveal";
 import { CareerForm } from "@/components/sections/career-form";
+import { breadcrumbSchema, JsonLd, pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Careers",
+export const metadata: Metadata = pageMetadata({
+  title: "Careers – Work With Us in Nohar, Rajasthan",
   description:
-    "Register your interest in working with SVL Finance. Share your details and resume, and our team will contact you when a suitable opportunity opens.",
-};
+    "Build a career in financial services with SVL Finance in Hanumangarh, Rajasthan. Share your details and resume, and we will contact you when a role opens.",
+  path: "/careers",
+});
 
 const steps = [
   { title: "Share your details", body: "Fill in the form and add your resume." },
@@ -18,6 +20,7 @@ const steps = [
 export default function CareersPage() {
   return (
     <section className="bg-[linear-gradient(180deg,#fff,var(--color-mist))] pt-36 pb-24 lg:pt-48 lg:pb-36">
+      <JsonLd data={breadcrumbSchema([["Careers", "/careers"]])} />
       <div className="shell grid gap-x-20 gap-y-16 lg:grid-cols-12">
         <Reveal className="lg:col-span-5">
           <p className="font-semibold text-gold-deep">Careers</p>

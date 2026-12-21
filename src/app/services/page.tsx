@@ -7,11 +7,33 @@ import { Reveal } from "@/components/motion/reveal";
 import { ContactCTA } from "@/components/sections/contact-cta";
 import { buttonVariants } from "@/components/ui/button";
 import { insuranceServices, loanProducts } from "@/lib/content";
+import { breadcrumbSchema, businessId, JsonLd, pageMetadata } from "@/lib/seo";
+import { site } from "@/lib/site";
 
-export const metadata: Metadata = {
-  title: "Services",
+export const metadata: Metadata = pageMetadata({
+  title: "Home, Business & Vehicle Loans and Insurance",
   description:
-    "Home, personal, business, vehicle and education loans, two- and three-wheeler refinance, and health, vehicle, cattle and life insurance, arranged by SVL Finance in Rajasthan.",
+    "Home, personal, business, vehicle and education loans, plus health, vehicle, cattle and life insurance, arranged by SVL Finance with leading banks and NBFCs.",
+  path: "/services",
+});
+
+const servicesSchema = {
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  name: "SVL Finance loan and insurance services",
+  itemListElement: [...loanProducts, ...insuranceServices].map((s, i) => ({
+    "@type": "ListItem",
+    position: i + 1,
+    item: {
+      "@type": "Service",
+      name: s.title,
+      serviceType: s.title,
+      description: s.body,
+      provider: { "@id": businessId },
+      areaServed: { "@type": "State", name: "Rajasthan" },
+      url: `${site.url}/services#${loanProducts.some((l) => l.title === s.title) ? "loans" : "insurance"}`,
+    },
+  })),
 };
 
 type Service = { icon: keyof typeof serviceIcons; title: string; body: string };
@@ -77,6 +99,8 @@ const jumpLink = cn(buttonVariants({ size: "xl", variant: "outline" }), "group b
 export default function ServicesPage() {
   return (
     <>
+      <JsonLd data={servicesSchema} />
+      <JsonLd data={breadcrumbSchema([["Services", "/services"]])} />
       <section className="bg-[radial-gradient(48rem_32rem_at_88%_0%,rgb(240_174_25/0.16),transparent_70%)] pt-40 pb-16 lg:pt-52 lg:pb-24">
         <Reveal className="shell">
           <h1 className="max-w-4xl text-[clamp(2.75rem,6vw,5.25rem)] leading-[1.02] font-bold tracking-[-0.045em]">

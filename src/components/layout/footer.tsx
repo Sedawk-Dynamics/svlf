@@ -1,8 +1,9 @@
 import Link from "next/link";
 import { Reveal } from "@/components/motion/reveal";
-import { expertise } from "@/lib/content";
+import { loanProducts } from "@/lib/content";
 import { navLinks, site } from "@/lib/site";
 import { Logo } from "./logo";
+import { ShareLinks } from "./share-links";
 
 const linkClass =
   "inline-block py-1 text-slate-ink underline-offset-4 transition-colors hover:text-navy hover:underline";
@@ -46,15 +47,30 @@ export function Footer() {
             </ul>
           </Column>
 
-          <Column title="Expertise">
+          <Column title="Services">
             <ul>
-              {expertise.map((e) => (
-                <li key={e.title}>
-                  <Link href="/#expertise" className={linkClass}>
-                    {e.title}
+              {loanProducts.slice(0, 5).map((s) => (
+                <li key={s.title}>
+                  <Link href="/services#loans" className={linkClass}>
+                    {s.title}
                   </Link>
                 </li>
               ))}
+              <li>
+                <Link href="/services#insurance" className={linkClass}>
+                  Insurance
+                </Link>
+              </li>
+              <li>
+                <Link href="/about#branches" className={linkClass}>
+                  Our branches
+                </Link>
+              </li>
+              <li>
+                <Link href="/about/leadership" className={linkClass}>
+                  Leadership
+                </Link>
+              </li>
             </ul>
           </Column>
 
@@ -79,8 +95,14 @@ export function Footer() {
             <ul className="mt-4 flex flex-wrap gap-x-5">
               {site.social.map((s) => (
                 <li key={s.label}>
-                  <a href={s.href} target="_blank" rel="noopener noreferrer" className={`${linkClass} font-medium`}>
+                  <a
+                    href={s.href}
+                    target="_blank"
+                    rel="noopener noreferrer me"
+                    className={`${linkClass} font-medium`}
+                  >
                     {s.label}
+                    <span className="sr-only"> (SVL Finance on {s.label}, opens in a new tab)</span>
                   </a>
                 </li>
               ))}
@@ -88,7 +110,11 @@ export function Footer() {
           </Column>
         </div>
 
-        <div className="mt-16 border-t border-line pt-8 text-sm text-slate-ink">
+        <div className="mt-12">
+          <ShareLinks />
+        </div>
+
+        <div className="mt-8 border-t border-line pt-8 text-sm text-slate-ink">
           <p className="max-w-3xl leading-relaxed">
             SVL Finance is a facilitator between customers and financial institutions. It does not lend
             money directly, and decisions rest with the partner bank or NBFC.

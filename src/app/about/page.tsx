@@ -12,15 +12,17 @@ import { ContactCTA } from "@/components/sections/contact-cta";
 import { buttonVariants } from "@/components/ui/button";
 import { Eyebrow } from "@/components/ui/eyebrow";
 import { values } from "@/lib/content";
+import { breadcrumbSchema, JsonLd, pageMetadata } from "@/lib/seo";
 import { branchCount, branchDistrict, branches, leadership, site } from "@/lib/site";
 
 const yatra = Yatra_One({ weight: "400", subsets: ["devanagari"], display: "swap" });
 
-export const metadata: Metadata = {
-  title: "About Us",
+export const metadata: Metadata = pageMetadata({
+  title: "About Us & Branches in Hanumangarh",
   description:
-    "The mission, vision, leadership and branch network of SVL Finance, the brand of Shri Vaibhav Laxmi Corporation Pvt. Ltd.",
-};
+    "Meet SVL Finance: our mission, leadership and branches in Nohar, Bhadra, Rawatsar, Hanumangarh and Pilibanga, serving families and businesses in Rajasthan.",
+  path: "/about",
+});
 
 const statements = [
   {
@@ -40,6 +42,7 @@ const statements = [
 export default function AboutPage() {
   return (
     <>
+      <JsonLd data={breadcrumbSchema([["About us", "/about"]])} />
       {/* Hero */}
       <section className="relative overflow-hidden pt-32 pb-20 lg:pt-40 lg:pb-28">
         <div

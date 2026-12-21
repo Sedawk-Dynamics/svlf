@@ -1,30 +1,49 @@
-import { ArrowLeft, ChevronDown } from "lucide-react";
+import { ChevronDown, ChevronRight } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { cn } from "cn";
 import { Reveal } from "@/components/motion/reveal";
 import { ContactCTA } from "@/components/sections/contact-cta";
 import { LeadershipHierarchy } from "@/components/sections/leadership-hierarchy";
+import { breadcrumbSchema, JsonLd, pageMetadata } from "@/lib/seo";
 import { hierarchy } from "@/lib/site";
 
-export const metadata: Metadata = {
-  title: "Leadership Hierarchy",
+export const metadata: Metadata = pageMetadata({
+  title: "Leadership Team",
   description:
-    "SVL Leadership & Beyond: the board, senior management, branch leadership and people of SVL Finance.",
-};
+    "Meet the people behind SVL Finance, from our board and senior management to the branch leaders and teams serving customers across Hanumangarh, Rajasthan.",
+  path: "/about/leadership",
+});
+
+const crumbs: [string, string][] = [
+  ["About us", "/about"],
+  ["Leadership", "/about/leadership"],
+];
 
 export default function LeadershipPage() {
   return (
     <>
+      <JsonLd data={breadcrumbSchema(crumbs)} />
       <section className="pt-32 pb-12 lg:pt-40 lg:pb-16">
         <div className="shell">
-          <Link
-            href="/about"
-            className="inline-flex items-center gap-2 font-medium text-slate-ink transition-colors hover:text-navy"
-          >
-            <ArrowLeft aria-hidden className="size-4" />
-            About us
-          </Link>
+          <nav aria-label="Breadcrumb">
+            <ol className="flex flex-wrap items-center gap-1.5 text-sm font-medium text-slate-ink">
+              {[["Home", "/"] as const, ...crumbs].map(([name, href], i, all) => (
+                <li key={href} className="flex items-center gap-1.5">
+                  {i > 0 && <ChevronRight aria-hidden className="size-3.5" />}
+                  {i === all.length - 1 ? (
+                    <span aria-current="page" className="text-navy">
+                      {name}
+                    </span>
+                  ) : (
+                    <Link href={href} className="transition-colors hover:text-navy hover:underline">
+                      {name}
+                    </Link>
+                  )}
+                </li>
+              ))}
+            </ol>
+          </nav>
 
           <div className="relative mt-6 overflow-hidden rounded-3xl bg-gradient-to-br from-navy to-navy-deep px-6 py-10 text-white sm:px-10 lg:px-14 lg:py-16">
             <div
