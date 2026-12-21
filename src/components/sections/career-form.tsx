@@ -9,46 +9,32 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { careerSchema, type CareerValues } from "@/lib/career-schema";
 import { site } from "@/lib/site";
+import { RESUME_UPLOADS, submitToWeb3Forms } from "@/lib/web3forms";
 
 /**
- * Submissions go straight from the browser to Web3Forms (https://web3forms.com).
- * Set NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY to the client's access key. Its email
- * address decides where registrations are delivered.
- * File attachments are a paid Web3Forms feature: set
- * NEXT_PUBLIC_WEB3FORMS_FILE_UPLOADS=true only once the plan includes them.
- * Until then the form asks for a Google Drive link instead.
+ * Registrations go to Web3Forms (see src/lib/web3forms.ts). Until resume uploads are enabled there,
+ * the form asks for a Google Drive link instead of a PDF.
  */
-const ACCESS_KEY = process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY;
-const UPLOADS = process.env.NEXT_PUBLIC_WEB3FORMS_FILE_UPLOADS === "true";
+const UPLOADS = RESUME_UPLOADS;
 
 const fieldClass = "h-13 rounded-xl bg-white px-4 text-base md:text-base";
 
-async function submitToWeb3Forms(v: CareerValues) {
-  if (!ACCESS_KEY) throw new Error("Web3Forms access key is not set");
+function sendRegistration(v: CareerValues) {
   const file = UPLOADS ? v.resumeFile?.[0] : undefined;
-
-  const data = new FormData();
-  data.append("access_key", ACCESS_KEY);
-  data.append("subject", `New Career Registration – ${v.name}`);
-  data.append("from_name", `${site.name} website`);
-  data.append("replyto", v.email);
-  data.append("Candidate Name", v.name);
-  data.append("Phone Number", v.phone);
-  data.append("Email Address", v.email);
-  data.append("Location", v.location);
-  data.append("Resume PDF", file ? `Attached (${file.name})` : "Not provided");
-  data.append("Resume Google Drive Link", v.resumeLink || "Not provided");
-  if (file) data.append("attachment", file, file.name);
-  if (v.botcheck) data.append("botcheck", "on");
-
-  // No Content-Type header: the browser sets the multipart boundary itself.
-  const res = await fetch("https://api.web3forms.com/submit", {
-    method: "POST",
-    headers: { Accept: "application/json" },
-    body: data,
+  return submitToWeb3Forms({
+    subject: `New Career Registration – ${v.name}`,
+    from_name: `${site.name} website`,
+    replyto: v.email,
+    "Candidate Name": v.name,
+    "Phone Number": v.phone,
+    "Email Address": v.email,
+    Location: v.location,
+    "Resume PDF": file ? `Attached (${file.name})` : "Not provided",
+    "Resume Google Drive Link": v.resumeLink || "Not provided",
+    ...(file && { attachment: file }),
+    // Web3Forms rejects submissions with this hidden box ticked, which only bots do.
+    ...(v.botcheck && { botcheck: "on" }),
   });
-  const json = (await res.json().catch(() => null)) as { success?: boolean } | null;
-  if (!res.ok || !json?.success) throw new Error(`Web3Forms responded ${res.status}`);
 }
 
 function fallbackMail(v: CareerValues) {
@@ -84,7 +70,7 @@ export function CareerForm() {
   async function onSubmit(values: CareerValues) {
     setStatus("idle");
     try {
-      await submitToWeb3Forms(values);
+      await sendRegistration(values);
       reset();
       setUnsent(null);
       setStatus("sent");

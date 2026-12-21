@@ -12,6 +12,7 @@ import { contactSchema, type ContactValues } from "@/lib/contact-schema";
 import { insuranceServices, loanProducts } from "@/lib/content";
 import { partners } from "@/lib/partners";
 import { site } from "@/lib/site";
+import { submitToWeb3Forms } from "@/lib/web3forms";
 
 const fieldClass = "h-13 rounded-xl bg-white px-4 text-base md:text-base";
 const serviceNames = new Set<string>([...loanProducts, ...insuranceServices].map((s) => s.title));
@@ -61,12 +62,19 @@ export function ContactForm() {
   async function onSubmit(values: ContactValues) {
     setStatus("idle");
     try {
-      const res = await fetch("/api/contact", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(values),
-      });
-      if (!res.ok) throw new Error();
+      // The hidden "website" field is only ever filled in by bots: drop those quietly.
+      if (!values.website) {
+        await submitToWeb3Forms({
+          subject: `New Website Enquiry – ${values.name}`,
+          from_name: `${site.name} website`,
+          replyto: values.email,
+          Name: values.name,
+          Phone: values.phone,
+          Email: values.email,
+          Message: values.message,
+          Page: window.location.href,
+        });
+      }
       reset();
       setUnsent(null);
       setStatus("sent");
