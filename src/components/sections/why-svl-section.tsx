@@ -35,7 +35,7 @@ export function WhySVLSection() {
                 <CountUp value={branchCount} />
               </p>
               <p className="mt-3 max-w-xs text-lg leading-snug">
-                branch locations across Hanumangarh and Alwar districts
+                branch locations across Hanumangarh district
               </p>
             </figcaption>
           </figure>

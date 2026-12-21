@@ -88,19 +88,22 @@ function PartnerCard({ partner }: { partner: Partner }) {
           </li>
         ))}
       </ul>
-      <div className="mt-auto pt-4 sm:pt-5">
-        <Link
-          href={`/contact?partner=${partner.slug}`}
-          className={cn(
-            buttonVariants({ variant: "outline" }),
-            "h-9 gap-2 rounded-full border-navy/25 px-4 text-sm font-semibold sm:h-10",
-            "group-hover:border-navy group-hover:bg-navy group-hover:text-white",
-          )}
-        >
-          Enquire now<span className="sr-only"> about {partner.name}</span>
-          <ArrowRight aria-hidden className="transition-transform duration-300 group-hover:translate-x-0.5" />
-        </Link>
-      </div>
+      {/* Loan enquiries don't apply to the strategic funding partner. */}
+      {partner.group !== "strategic" && (
+        <div className="mt-auto pt-4 sm:pt-5">
+          <Link
+            href={`/contact?partner=${partner.slug}`}
+            className={cn(
+              buttonVariants({ variant: "outline" }),
+              "h-9 gap-2 rounded-full border-navy/25 px-4 text-sm font-semibold sm:h-10",
+              "group-hover:border-navy group-hover:bg-navy group-hover:text-white",
+            )}
+          >
+            Enquire now<span className="sr-only"> about {partner.name}</span>
+            <ArrowRight aria-hidden className="transition-transform duration-300 group-hover:translate-x-0.5" />
+          </Link>
+        </div>
+      )}
     </article>
   );
 }

@@ -12,7 +12,7 @@ import { branchCount, site } from "@/lib/site";
 const highlights = [
   { icon: Users, term: "Who we serve", detail: "Individuals, farmers and small businesses" },
   { icon: Landmark, term: "Who we work with", detail: "Multiple banks, NBFCs and insurers" },
-  { icon: MapPin, term: "Where we are", detail: "Nohar, with branches across Hanumangarh and Alwar" },
+  { icon: MapPin, term: "Where we are", detail: "Head office in Nohar, with branches across Hanumangarh district" },
 ];
 
 export function AboutSection() {

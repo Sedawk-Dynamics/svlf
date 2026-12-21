@@ -1,4 +1,4 @@
-import { ArrowRight, Info, Landmark, ShieldCheck } from "lucide-react";
+import { ArrowRight, Handshake, Info, Landmark, ShieldCheck } from "lucide-react";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -29,6 +29,8 @@ const featured = [
   "tata-aig",
   "policybazaar",
 ].map((slug) => partners.find((p) => p.slug === slug)!);
+
+const strategic = partners.find((p) => p.group === "strategic")!;
 
 function LogoWall() {
   return (
@@ -146,6 +148,35 @@ export default function PartnersPage() {
             <LogoWall />
           </Reveal>
         </div>
+      </section>
+
+      {/* Strategic funding partner */}
+      <section aria-labelledby="strategic-title" className="shell pb-16 lg:pb-20">
+        <Reveal className="relative overflow-hidden rounded-[2rem] bg-navy-deep p-6 text-white sm:p-10 lg:flex lg:items-center lg:gap-12 lg:p-12">
+          <div
+            aria-hidden
+            className="pointer-events-none absolute -top-28 -right-20 size-96 rounded-full bg-[radial-gradient(circle,rgb(240_174_25/0.35),transparent_65%)]"
+          />
+          <div
+            aria-hidden
+            className="pointer-events-none absolute inset-0 bg-[radial-gradient(rgb(255_255_255/0.07)_1px,transparent_1.6px)] [mask-image:linear-gradient(to_left,black,transparent_70%)] bg-[size:20px_20px]"
+          />
+          <div className="relative grid size-28 shrink-0 place-items-center rounded-3xl bg-gold font-heading text-3xl font-bold tracking-tight text-navy-deep shadow-[0_20px_40px_-18px_rgb(240_174_25/0.8)] sm:size-32 sm:text-4xl">
+            {strategic.name.slice(0, 3).toUpperCase()}
+          </div>
+          <div className="relative mt-7 lg:mt-0">
+            <Eyebrow tone="dark">
+              <Handshake aria-hidden className="size-4" /> SVL strategic funding partner
+            </Eyebrow>
+            <h2 id="strategic-title" className="mt-3 text-[clamp(1.75rem,3.4vw,2.75rem)] leading-[1.1] font-semibold tracking-[-0.03em]">
+              {strategic.name}
+            </h2>
+            <p className="mt-3 max-w-2xl text-lg leading-relaxed text-white/75">
+              Our strategic funding partner, backing SVL Finance as we grow and helping us reach more customers
+              across Rajasthan.
+            </p>
+          </div>
+        </Reveal>
       </section>
 
       <PartnersDirectory />

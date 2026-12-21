@@ -31,7 +31,7 @@ export const expertise = [
   {
     icon: "local",
     title: "Local presence",
-    body: "Our branch teams across Hanumangarh and Alwar districts know the communities they serve.",
+    body: "Our branch teams across Hanumangarh district know the communities they serve.",
     image: "/images/hawa-mahal.jpg",
     alt: "Street life in front of the Hawa Mahal in Jaipur, Rajasthan",
   },

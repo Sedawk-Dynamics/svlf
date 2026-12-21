@@ -14,7 +14,7 @@ const slides = [
     alt: "Street life in front of the Hawa Mahal in Jaipur, Rajasthan",
     place: "Rajasthan",
     title: "Rooted in Rajasthan",
-    body: "Our branch teams across Hanumangarh and Alwar know the communities they serve.",
+    body: "Our branch teams across Hanumangarh district know the communities they serve.",
   },
   {
     image: "/images/fort.jpg",

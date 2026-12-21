@@ -38,19 +38,24 @@ export const navLinks = [
   { label: "Careers", href: "/careers", section: "careers" },
 ] as const;
 
-/** Branch locations as listed on svlf.in/branches */
-export const branches = [
-  { district: "Hanumangarh", places: ["Nohar", "Rawatsar", "Pallu", "Bhadra", "Hanumangarh"] },
-  {
-    district: "Alwar",
-    places: [
-      "Alwar", "Thanagazi", "Pratapgarh", "Rajgarh", "Tahla", "Govindgarh", "Laxmangarh",
-      "Nogav", "Reni", "Ramgarh", "Kadhumar", "Malakhera", "Kherli", "Bahror", "Bansur",
-      "Nimrana", "Khairthal", "Tatarpur", "Tijara", "Bhiwadi",
-    ],
-  },
+export const branchDistrict = "Hanumangarh";
+
+export type Branch = {
+  name: string;
+  headOffice?: boolean;
+  /** Position on the branch map, in percent of its width and height. Roughly geographic, not to scale. */
+  map: { x: number; y: number };
+};
+
+/** Branch locations, all in Hanumangarh district. Nohar is the head office. */
+export const branches: Branch[] = [
+  { name: "Nohar", headOffice: true, map: { x: 64, y: 54 } },
+  { name: "Bhadra", map: { x: 86, y: 70 } },
+  { name: "Rawatsar", map: { x: 38, y: 62 } },
+  { name: "Hanumangarh", map: { x: 30, y: 15 } },
+  { name: "Pilibanga", map: { x: 13, y: 36 } },
 ];
-export const branchCount = branches.reduce((n, b) => n + b.places.length, 0);
+export const branchCount = branches.length;
 
 export const leadership = [
   {

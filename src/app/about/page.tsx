@@ -1,4 +1,4 @@
-import { ArrowRight, Eye, Phone, Target } from "lucide-react";
+import { ArrowRight, Eye, MapPin, Phone, Target } from "lucide-react";
 import type { Metadata } from "next";
 import { Yatra_One } from "next/font/google";
 import Image from "next/image";
@@ -12,7 +12,7 @@ import { ContactCTA } from "@/components/sections/contact-cta";
 import { buttonVariants } from "@/components/ui/button";
 import { Eyebrow } from "@/components/ui/eyebrow";
 import { values } from "@/lib/content";
-import { branchCount, branches, leadership, site } from "@/lib/site";
+import { branchCount, branchDistrict, branches, leadership, site } from "@/lib/site";
 
 const yatra = Yatra_One({ weight: "400", subsets: ["devanagari"], display: "swap" });
 
@@ -89,7 +89,7 @@ export default function AboutPage() {
             <dl className="mt-12 grid max-w-lg grid-cols-3 gap-4">
               {[
                 { value: <CountUp value={branchCount} />, label: "Branches in Rajasthan" },
-                { value: <CountUp value={branches.length} />, label: "Districts served" },
+                { value: branchDistrict, label: "District served", small: true },
                 { value: "Banks & NBFCs", label: "Partner network", small: true },
               ].map((s) => (
                 <div key={s.label} className="border-l-2 border-gold pl-4">
@@ -234,29 +234,42 @@ export default function AboutPage() {
           <Reveal className="lg:col-span-5">
             <Eyebrow>Our network</Eyebrow>
             <h2 id="branches" className="display-lg mt-3">
-              Our branches in Rajasthan
+              A branch <span className="marker">close to home</span>
             </h2>
             <p className="mt-5 max-w-md text-lg leading-relaxed text-slate-ink">
-              Our branch teams know the communities they serve. Choose a district to see the locations near
-              you.
+              Five branches across {branchDistrict} district, led from our head office in Nohar. Our local teams
+              know the communities they serve, and we can also come to your doorstep.
             </p>
+            <ul className="mt-7 flex max-w-md flex-wrap gap-2">
+              {branches.map((b) => (
+                <li
+                  key={b.name}
+                  className={cn(
+                    "flex items-center gap-1.5 rounded-full px-3 py-1.5 text-sm font-semibold",
+                    b.headOffice ? "bg-navy text-white" : "border border-line bg-white text-navy",
+                  )}
+                >
+                  <MapPin aria-hidden className={cn("size-3.5", b.headOffice ? "text-gold-light" : "text-gold")} />
+                  {b.name}
+                  {b.headOffice && <span className="font-medium text-white/70">· Head office</span>}
+                </li>
+              ))}
+            </ul>
             <div className="mt-8 grid max-w-sm grid-cols-2 gap-3">
               <div className="rounded-2xl bg-gold p-5 text-navy-deep">
                 <p className="font-heading text-4xl font-bold">
                   <CountUp value={branchCount} />
                 </p>
-                <p className="mt-1 text-sm font-medium">Branch locations</p>
+                <p className="mt-1 text-sm font-medium">Branches in {branchDistrict}</p>
               </div>
               <div className="rounded-2xl bg-navy p-5 text-white">
-                <p className="font-heading text-4xl font-bold text-gold-light">
-                  <CountUp value={branches.length} />
-                </p>
-                <p className="mt-1 text-sm font-medium text-white/80">Districts</p>
+                <p className="font-heading text-2xl leading-10 font-bold text-gold-light">6 days</p>
+                <p className="mt-1 text-sm font-medium text-white/80">a week, Mon to Sat</p>
               </div>
             </div>
             <div className="mt-8 flex flex-wrap gap-3">
               <Link href="/contact" className={cn(buttonVariants({ size: "xl", variant: "gold" }), "group")}>
-                Find your nearest branch
+                Book a visit
                 <ArrowRight className="transition-transform duration-300 group-hover:translate-x-1" />
               </Link>
               <a href={site.phoneHref} className={cn(buttonVariants({ size: "xl", variant: "outline" }), "border-navy/25")}>

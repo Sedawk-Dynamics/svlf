@@ -7,6 +7,12 @@ export type PartnerKind = "lending" | "insurance";
 
 export const partnerGroups = [
   {
+    key: "strategic",
+    kind: "lending",
+    title: "Strategic funding partner",
+    blurb: "The partner that backs SVL Finance as we grow.",
+  },
+  {
     key: "banks",
     kind: "lending",
     title: "Banks",
@@ -60,6 +66,17 @@ export type Partner = {
 
 /** In the order the company listed them. */
 export const partners: Partner[] = [
+  // Strategic funding
+  {
+    name: "RMK Fincorp Pvt. Ltd.",
+    slug: "rmk-fincorp",
+    kind: "lending",
+    group: "strategic",
+    type: "Strategic funding partner",
+    about: "SVL Finance’s strategic funding partner, supporting our growth and our work with customers across Rajasthan.",
+    focus: ["Strategic funding"],
+  },
+
   // Lending
   {
     name: "Aavas Financiers",
