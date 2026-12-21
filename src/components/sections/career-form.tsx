@@ -2,7 +2,7 @@
 
 import { zodResolver } from "@hookform/resolvers/zod";
 import { CircleAlert, CircleCheck, LoaderCircle, Mail } from "lucide-react";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useForm } from "react-hook-form";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -43,13 +43,12 @@ function fallbackMail(v: CareerValues) {
     `Phone: ${v.phone}`,
     `Email: ${v.email}`,
     `Location: ${v.location}`,
-    `Resume link: ${v.resumeLink || "attached"}`,
+    `Resume link: ${v.resumeLink || "Not provided"}`,
   ].join("\n");
   return `mailto:${site.email}?subject=${encodeURIComponent(`Career Registration – ${v.name}`)}&body=${encodeURIComponent(text)}`;
 }
 
 export function CareerForm() {
-  const schema = useMemo(() => careerSchema(UPLOADS), []);
   const [status, setStatus] = useState<"idle" | "sent" | "failed">("idle");
   const [unsent, setUnsent] = useState<CareerValues | null>(null);
   const statusRef = useRef<HTMLDivElement>(null);
@@ -59,7 +58,7 @@ export function CareerForm() {
     reset,
     formState: { errors, isSubmitting },
   } = useForm<CareerValues>({
-    resolver: zodResolver(schema),
+    resolver: zodResolver(careerSchema),
     defaultValues: { name: "", phone: "", email: "", location: "", resumeLink: "", botcheck: false },
   });
 
@@ -114,7 +113,7 @@ export function CareerForm() {
     <form onSubmit={handleSubmit(onSubmit)} noValidate className="relative grid gap-6">
       <div>
         <h2 className="text-2xl font-semibold tracking-tight">Register your interest</h2>
-        <p className="mt-2 text-slate-ink">All fields are required.</p>
+        <p className="mt-2 text-slate-ink">All fields are required, except your resume.</p>
       </div>
 
       <div className="grid gap-2">
@@ -147,7 +146,9 @@ export function CareerForm() {
       </div>
 
       <fieldset className="grid gap-4 rounded-xl border border-line p-5 sm:p-6">
-        <legend className="px-1 text-base font-medium">Resume / CV</legend>
+        <legend className="px-1 text-base font-medium">
+          Resume / CV <span className="font-normal text-slate-ink">(optional)</span>
+        </legend>
         {UPLOADS && (
           <>
             <div className="grid gap-2">
@@ -178,7 +179,8 @@ export function CareerForm() {
             className={fieldClass}
           />
           <p id={hintId("resumeLink")} className="text-sm leading-relaxed text-slate-ink">
-            Upload your resume to Google Drive, set sharing to “Anyone with the link”, then paste the link here.
+            Upload your resume to Google Drive, set sharing to “Anyone with the link”, then paste the link
+            here. You can also leave this empty and share your resume later.
           </p>
           {error("resumeLink")}
         </div>
